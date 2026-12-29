@@ -1,25 +1,46 @@
-# 🎈 Blank app template
+# Educational Market Dashboard
 
-A simple Streamlit app template for you to modify!
+A Streamlit app for exploring historical and live-price paper-trading simulations.
+All existing strategies are long-only spot simulations; they do not place real orders.
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://blank-app-template.streamlit.app/)
+## Run locally
 
-### How to run it on your own machine
-
-Prerequisite: install `uv` if you don't already have it.
-
-```
-$ curl -LsSf https://astral.sh/uv/install.sh | sh
+```powershell
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-1. Sync the dependencies
+Run the tests with:
 
-   ```
-   $ uv sync
-   ```
+```powershell
+python -m pytest -q
+```
 
-2. Run the app
+## Simulation risk stop
 
-   ```
-   $ uv run streamlit run streamlit_app.py
-   ```
+The paper-trading pages let you choose a virtual starting balance and a loss
+threshold. For example, a $100 start with a 2% threshold stops new entries when
+marked-to-market equity reaches about $98. The simulation closes any open
+position at the current bar and then remains halted. A bar-based threshold is
+not a guaranteed maximum loss: gaps, fees, and slippage may leave final equity
+below the selected floor.
+
+## Binance Spot Testnet (optional)
+
+The Binance page is restricted to Binance Spot Testnet. It can read Testnet
+balances and validate a sample order using Binance's non-executing
+`/api/v3/order/test` endpoint. It never submits an order for execution and does
+not connect to Binance production.
+
+Create separate Spot Testnet API credentials from Binance's Spot Test Network.
+Do not use production account credentials. For local development, store the
+credentials outside the repository in `.streamlit/secrets.toml`:
+
+```toml
+BINANCE_TESTNET_API_KEY = "your-testnet-api-key"
+BINANCE_TESTNET_API_SECRET = "your-testnet-api-secret"
+```
+
+For Streamlit Community Cloud, add the same two values in the deployed app's
+Settings → Secrets. Never commit secrets, paste them in chat, or include them
+in a GitHub upload.
