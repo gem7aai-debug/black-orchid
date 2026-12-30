@@ -25,20 +25,29 @@ position at the current bar and then remains halted. A bar-based threshold is
 not a guaranteed maximum loss: gaps, fees, and slippage may leave final equity
 below the selected floor.
 
-## Binance Spot Testnet (optional)
+## 10/30 trend strategy comparison
 
-The Binance page is restricted to Binance Spot Testnet. It can read Testnet
-balances and validate a sample order using Binance's non-executing
-`/api/v3/order/test` endpoint. It never submits an order for execution and does
-not connect to Binance production.
+The historical paper-trading page includes an optional bot-style comparison
+based on a 10/30 moving-average signal. It uses virtual quote-sized entries,
+close-based stop-loss and take-profit checks, a daily pause for new entries,
+and the page's overall simulation floor. It is a historical simulation only:
+it has no exchange account connection and cannot place orders. Bar closing
+prices do not model intrabar execution, and results are not forecasts.
 
-Create separate Spot Testnet API credentials from Binance's Spot Test Network.
-Do not use production account credentials. For local development, store the
-credentials outside the repository in `.streamlit/secrets.toml`:
+## Bybit Testnet (optional)
+
+The Bybit page is restricted to `https://api-testnet.bybit.com` and only reads
+Testnet wallet balances. It does not submit orders or connect to Bybit
+production. Requests are made by the app server, so a VPN on the user's device
+does not change the hosted server's network location.
+
+Create separate Bybit Testnet API credentials. Do not use production account
+credentials. For local development, store the credentials outside the
+repository in `.streamlit/secrets.toml`:
 
 ```toml
-BINANCE_TESTNET_API_KEY = "your-testnet-api-key"
-BINANCE_TESTNET_API_SECRET = "your-testnet-api-secret"
+BYBIT_TESTNET_API_KEY = "your-testnet-api-key"
+BYBIT_TESTNET_API_SECRET = "your-testnet-api-secret"
 ```
 
 For Streamlit Community Cloud, add the same two values in the deployed app's
